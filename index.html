@@ -221,7 +221,7 @@ async function send(query){
   await recordTurn('assistant',answer+(sources?.length?'\n'+sources.map(p=>p.url).join('\n'):''));
   history=[...history,{role:'user',content:query},{role:'assistant',content:answer}].slice(-4);
   statusLine.textContent=sources?(sources.length?'Live Wikipedia results':'No verified result'):builtIn?'Answered on device · built-in quick reply':'SYSTEM is ready.';
- }catch{response.textContent='SYSTEM · Your message arrived, but I couldn’t start the AI. If you’re in the ChatGPT preview, download the HTML and open it in Chrome or Edge with internet access. Then press Send again.';await recordTurn('error',response.textContent.slice(9)).catch(()=>{});statusLine.textContent='Model unavailable. Suggested questions and simple arithmetic still work.';if(!field.value)field.value=query;}
+ }catch{response.textContent='SYSTEM · Your message arrived, but I couldn’t start the AI. Please check the internet connection, or anything else that might be causing a problem then try to reload the website again.';await recordTurn('error',response.textContent.slice(9)).catch(()=>{});statusLine.textContent='Model unavailable. Suggested questions and simple arithmetic still work.';if(!field.value)field.value=query;}
  finally{busy=false;sendButton.disabled=false;field.focus();}
 }
 sendButton.onclick=()=>send(field.value);
