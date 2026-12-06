@@ -1,0 +1,124 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>SYSTEM · Personal Intelligence</title><style>*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:#090c0e;color:#edf1ef;font:16px/1.5 Inter,Arial,sans-serif}header,main,footer{width:min(1220px,91%);margin:auto}header,.bar,.foot,footer,nav,.composer{display:flex;align-items:center;justify-content:space-between;gap:18px}header{height:78px;border-bottom:1px solid #2c3436}a{color:inherit;text-decoration:none}.brand{font-size:20px;font-weight:800;letter-spacing:.13em}.brand i{font-style:normal;color:#94efcf;font-size:30px;vertical-align:middle}nav a{color:#bac5c2;font-size:14px}.hero{isolation:isolate;position:relative;min-height:530px;display:flex;align-items:center;border-bottom:1px solid #34403c;overflow:hidden}.hero canvas{position:absolute;right:0;top:0;width:64%;height:100%;z-index:-1}.copy{padding:50px 0;max-width:43%}small{font:13px monospace;letter-spacing:.17em;color:#8ce6c2}h1,h2,h3,p{margin:0}h1{font-size:clamp(72px,8.8vw,126px);line-height:.91;letter-spacing:-.075em;margin:24px 0}em{font-style:normal;color:#a9efcf}.copy p,article p{color:#b0c0ba;max-width:370px}.button,.send{background:#a4eacb;color:#101713;border:0;border-radius:5px;font-weight:650}.button{display:inline-block;margin-top:26px;padding:12px 22px}section[id]{padding:54px 0;scroll-margin-top:8px}h2{font-size:clamp(34px,4vw,56px);letter-spacing:-.055em;margin:5px 0 20px}.terminal,article{border:1px solid #35413e;border-radius:12px;background:#111718}.bar,.foot{padding:14px 20px;background:#161d1e}.bar{border-radius:12px 12px 0 0}.bar b{font:600 15px monospace;letter-spacing:.12em;color:#a9efcf}.foot{border-radius:0 0 12px 12px;font-size:14px;color:#b2c1bb}button,input{font:inherit}button{cursor:pointer;background:#182321;color:#d4e7dd;border:1px solid #41534b;border-radius:5px;padding:7px 13px}button:disabled{opacity:.55}#log{padding:20px;max-height:430px;overflow:auto}#log p{white-space:pre-wrap;overflow-wrap:anywhere;margin-bottom:9px}.user{color:#a9efcf;text-align:right}#chips{display:flex;gap:7px;flex-wrap:wrap;padding:0 20px 12px}#chips button{font-size:14px}.composer{margin:0 20px 16px;background:#080d0c;border:1px solid #46564f;border-radius:6px;padding:6px}input{width:100%;background:transparent;color:white;border:none;padding:7px}.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}article{padding:24px}h3{font-size:24px;margin:12px 0}.icon{font:38px monospace;color:#a4eacb}footer{border-top:1px solid #35413e;padding:22px 0;color:#a1b2a8;font-size:14px}@media(max-width:650px){header{height:64px}nav{gap:12px}.hero{min-height:570px;align-items:flex-end}.hero canvas{width:100%;height:58%;top:0}.copy{max-width:100%;padding:220px 0 30px}.grid{grid-template-columns:1fr}.foot{align-items:flex-start}.foot button{flex-shrink:0}h1{font-size:70px}.hero .copy{background:linear-gradient(transparent 25%,#090c0e 55%)}}@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+
+details{margin:0 20px 14px;color:#cbdbd4}summary{cursor:pointer}details label{display:block;margin:10px 0}details input{width:120px;vertical-align:middle;accent-color:#a4eacb}select{max-width:100%;background:#172420;color:#eef5f0;padding:6px;border:1px solid #41534b;border-radius:5px}button:focus-visible,a:focus-visible,summary:focus-visible{outline:2px solid #a4eacb;outline-offset:3px}
+.typing{display:inline-flex;gap:4px;align-items:center;margin-left:6px}.typing i{width:5px;height:5px;border-radius:50%;background:#a9efcf;animation:pulse 1s ease-in-out infinite alternate}.typing i:nth-child(2){animation-delay:.16s}.typing i:nth-child(3){animation-delay:.32s}@keyframes pulse{from{opacity:.35;transform:translateY(1px)}to{opacity:1;transform:translateY(-3px)}}@media(prefers-reduced-motion:reduce){.typing i{animation:none}}.sources{display:grid;gap:4px;margin:0 0 12px;color:#a9efcf}.sources a{text-decoration:underline}#lookup{width:auto}#log label{display:block}</style></head><body><header><a class="brand" href="#"><i>≋</i> SYSTEM</a><nav><a href="#ecosystem">Ecosystem</a><a href="#assistant">Personal AI</a></nav></header><main><section class="hero"><canvas aria-hidden="true"></canvas><div class="copy"><small>PERSONAL INTELLIGENCE</small><h1>Meet<br><em>SYSTEM.</em></h1><p>One personal AI. A connected world of glasses, voice, and wearable devices.</p><a class="button" href="#assistant">Talk to SYSTEM</a></div></section><section id="assistant"><div class="sectionhead"><small>PERSONAL AI</small><h2>Ask SYSTEM.</h2></div><div class="terminal"><div class="bar"><b>≋ &nbsp; SYSTEM</b><button id="sound" aria-pressed="false">Voice off</button></div><div id="log" role="log" aria-live="polite"><p class="answer">Ask me anything. I can explain an idea, help write something, or work through a problem with you.</p></div><div style="padding:0 20px 10px"><label><input id="lookup" type="checkbox"> Look up this question on Wikipedia</label></div><div id="chips"><button>Why is the sky blue?</button><button>Give me a game idea</button></div><div class="composer"><input aria-label="Message SYSTEM" placeholder="Ask anything…" maxlength="3000" required><button class="send">Send</button></div><details><summary>Voice settings</summary><label>British voice <select id="voices"></select></label><label>Speaking speed <input type="range" id="rate" min="0.85" max="1.5" step="0.01" value="1.12"> <output id="speed">1.12×</output></label><button id="sample">Preview voice</button></details><noscript>Download this HTML file and open it in your browser to enable chat.</noscript><div class="foot"><span id="status" role="status">Try a suggested question. Open-ended questions may need a one-time AI download of several hundred MB.</span></div></div></section><section id="ecosystem"><small>THE ECOSYSTEM</small><h2>Connected by design.</h2><div class="grid"><article><div class="icon">⌐◨</div><h3>SYSTEM Glasses</h3><p>Dark frames conceal the electronics. A private right-eye display brings directions, translations, and replies into view.</p></article><article><div class="icon">◉</div><h3>SYSTEM Ring</h3><p>A wearable companion in the SYSTEM device family, linked through the app hub.</p></article><article><div class="icon">▥</div><h3>SYSTEM Voice</h3><p>The SV3P13 is a small matte-black shirt clip with a microphone and speaker for hands-free conversations.</p></article></div></section></main><footer>SYSTEM &nbsp; / &nbsp; Personal intelligence <span>Device concepts</span></footer><script>const byId=id=>document.getElementById(id);
+const field=document.querySelector('.composer input'), sendButton=document.querySelector('.send'), statusLine=byId('status'), log=byId('log');
+const persona='You are SYSTEM, a general-purpose conversational AI developed by David Ratner in December 2026. This is the creation date of the SYSTEM assistant. Your underlying model has separate training data. Never invent a training cutoff. Answer the user’s actual question on any topic, including writing, coding, math, and creative ideas. Use the device background only when relevant. The SYSTEM ecosystem is a concept: cloud AI, an app hub, dark glasses with a private right-eye HUD and Mute Mode, a ring, and the clip-on voice device SV3P13. This web chat runs locally and cannot access devices or sensors.';
+const synth=window.speechSynthesis;
+let busy=false, voiceOn=true, worker, nativeSession, history=[];
+function refreshVoices(){
+ const list=(synth?.getVoices()||[]).filter(v=>/^en[-_]GB/i.test(v.lang));
+ const score=v=>Number(/natural|neural|premium|enhanced/i.test(v.name));
+ list.sort((a,b)=>score(b)-score(a));
+ const select=byId('voices'),previous=select.value;
+ select.replaceChildren(...list.map(v=>new Option(v.name,v.voiceURI)));
+ if(list.some(v=>v.voiceURI===previous))select.value=previous;
+ if(!list.length)select.add(new Option('Enable a UK speech voice on this device',''));
+ byId('sample').disabled=!list.length;
+}
+function speak(text){
+ const voice=synth?.getVoices().find(v=>v.voiceURI===byId('voices').value);
+ if(!voice || !text.trim())return;
+ const utterance=new SpeechSynthesisUtterance(text); utterance.voice=voice;utterance.lang='en-GB';utterance.rate=Number(byId('rate').value);synth.speak(utterance);
+}
+function toggleVoice(){byId('sound').textContent=voiceOn?'Voice on':'Voice off';byId('sound').setAttribute('aria-pressed',String(voiceOn));}
+byId('sound').onclick=()=>{voiceOn=!voiceOn;toggleVoice();if(!voiceOn)synth?.cancel();};
+byId('rate').oninput=()=>byId('speed').value=byId('rate').value+'×';
+byId('sample').onclick=()=>{synth?.cancel();speak('Hello, I’m System. What are we working on today?');};
+function line(style,text){const p=document.createElement('p');p.className=style;p.textContent=text;log.append(p);log.scrollTop=log.scrollHeight;return p;}
+function quick(query){
+ const text=query.trim().toLowerCase().replace(/[!?\.]+$/,'');
+ if(/\b(who (?:originally )?(?:made|built|created|developed|designed|coded|programmed) (?:you|system)|who(?: is|['’]s) your (?:creator|developer)|when (?:were you|was system) (?:made|built|created|developed)|your (?:creation date|creator['’]s name))\b/.test(text))return 'David Ratner developed me in December 2026.';
+ if(/^(hi|hey|hello)( system)?$/.test(text))return 'Hey! What are we working on today?';
+ if(text==='why is the sky blue')return 'Sunlight contains many colours. Air molecules scatter blue light more strongly than red light, so blue reaches your eyes from all across the sky.';
+ if(text==='give me a game idea')return 'Build Echo Vault, a co-op Minecraft escape room. One player hears a pattern of note blocks behind a wall. The other sees the buttons that open the vault. Can they describe the tune before the lamps go dark?';
+ const match=text.match(/^(?:what(?: is|’s|\x27s)\s+)?(-?\d+(?:\.\d+)?)\s*([+*/×÷-])\s*(-?\d+(?:\.\d+)?)$/);
+ if(match){const a=Number(match[1]),b=Number(match[3]);if('/÷'.includes(match[2])&&b===0)return 'Division by zero is undefined.';return String(({'+':a+b,'-':a-b,'*':a*b,'×':a*b,'/':a/b,'÷':a/b})[match[2]]);}
+}
+async function generate(query,onText){
+ if(!nativeSession && window.LanguageModel){
+  try{if(await LanguageModel.availability()==='available')nativeSession=await LanguageModel.create({initialPrompts:[{role:'system',content:persona}]});}catch{}
+ }
+ if(nativeSession){try{const text=await nativeSession.prompt(query);onText(text);return text;}catch{nativeSession=null;}}
+ if(!worker){const url=URL.createObjectURL(new Blob(["let model;\nasync function loadModel(){\n const {pipeline,env,TextStreamer}=await import('https://cdn.jsdelivr.net/npm/@huggingface/transformers@3.7.2/dist/transformers.min.js');\n env.allowLocalModels=false;\n env.backends.onnx.wasm.numThreads=1;\n const generate=await pipeline('text-generation','onnx-community/Qwen2.5-0.5B-Instruct',{\n  device:'wasm',dtype:'q4',progress_callback:p=>{\n   if(p.status==='progress' && p.total>10000000)postMessage({status:'Loading SYSTEM model \u00b7 '+Math.round(p.progress)+'%'});\n  }\n });\n\n return async messages => generate(messages,{max_new_tokens:300,do_sample:false,streamer:new TextStreamer(generate.tokenizer,{skip_prompt:true,skip_special_tokens:true,callback_function:piece=>postMessage({piece})})});\n}\nself.onmessage=async ({data})=>{\n try{\n  model??=loadModel();\n  const generate=await model;\n  postMessage({status:'SYSTEM is thinking\u2026'});\n  const output=await generate(data);\n  postMessage({answer:output[0].generated_text.at(-1).content});\n }catch{\n  model=null;\n  postMessage({error:true});\n }\n};\n"],{type:'text/javascript'}));try{worker=new Worker(url,{type:'module'});}finally{URL.revokeObjectURL(url);}}
+ return new Promise((resolve,reject)=>{
+  let timer;
+  function fail(){clearTimeout(timer);worker?.terminate();worker=null;reject(Error('Model unavailable'));}
+  function reset(){clearTimeout(timer);timer=setTimeout(fail,90000);}
+  worker.onerror=fail;
+  worker.onmessage=({data})=>{reset();if(data.error)return fail();if(data.status)statusLine.textContent=data.status;if(data.piece)onText(data.piece);if('answer' in data){clearTimeout(timer);resolve(data.answer);}};
+  reset();worker.postMessage([{role:'system',content:persona},...history,{role:'user',content:query}]);
+ });
+}
+function needsLookup(query){
+ return byId('lookup').checked || /\b(latest|currently|current|recent|today|yesterday|this year|last year|in the news|20(?:2[4-9]|[3-9]\d))\b/i.test(query);
+}
+async function lookup(query){
+ const terms=query.replace(/[^\p{L}\p{N} -]/gu,' ').split(/\s+/).filter(w=>w && !/^(what|which|who|is|are|was|were|the|a|an|of|in|on|to|and|happened|current|latest|currently|please|tell|me|about)$/i.test(w)).join(' ');
+ const url=new URL('https://en.wikipedia.org/w/api.php');
+ url.search=new URLSearchParams({action:'query',list:'search',srsearch:terms||query,srlimit:'3',srprop:'snippet',format:'json',origin:'*'}).toString();
+ const result=await fetch(url,{signal:AbortSignal.timeout(12000)});
+ if(!result.ok)throw Error('Lookup unavailable');
+ const data=await result.json();
+ if(!Array.isArray(data.query?.search))throw Error('Lookup unavailable');
+ return data.query.search.map(page=>({title:page.title,url:'https://en.wikipedia.org/?curid='+Number(page.pageid),text:new DOMParser().parseFromString(page.snippet,'text/html').body.textContent.trim()})).filter(page=>page.text);
+}
+async function send(query){
+ query=query.trim();if(!query||busy)return;
+ busy=true;sendButton.disabled=true;field.value='';synth?.cancel();
+ line('user','You · '+query);const response=line('answer','SYSTEM is typing');
+ const dots=document.createElement('span');dots.className='typing';dots.setAttribute('aria-hidden','true');
+ for(let i=0;i<3;i++)dots.append(document.createElement('i'));
+ response.append(dots);
+ let partial='',pending='';
+ const display=piece=>{partial+=piece;response.textContent='SYSTEM · '+partial;log.scrollTop=log.scrollHeight;pending+=piece;let split;while((split=pending.match(/[.!?]\s+|\n+/))){const end=split.index+split[0].length;if(voiceOn)speak(pending.slice(0,end));pending=pending.slice(end);}};
+ try{
+  let answer=quick(query);
+  statusLine.textContent='Preparing the on-device AI…';
+  const builtIn=typeof answer==='string';
+  let sources=null;
+  if(!builtIn && needsLookup(query)){
+   statusLine.textContent='Looking up your question on Wikipedia…';
+   try{
+    sources=await lookup(query);
+    answer=sources.length?'Wikipedia search results for your question:\n\n'+sources.map((page,i)=>'['+(i+1)+'] '+page.title+' — '+page.text).join('\n\n'):'I couldn’t find a matching Wikipedia article. Try the name of the person, event, or release.';
+   }catch{sources=[];answer='I couldn’t reach Wikipedia to check that. Try again with an internet connection.';}
+  }else if(!builtIn)answer=await generate(query,display);
+  if(!answer?.trim())throw Error('Empty reply');
+  if(!partial)display(answer);
+  response.textContent='SYSTEM · '+answer;if(voiceOn)speak(pending);
+  if(sources?.length){
+   const links=document.createElement('div');links.className='sources';
+   sources.forEach((page,i)=>{const a=document.createElement('a');a.href=page.url;a.target='_blank';a.rel='noopener noreferrer';a.textContent='['+(i+1)+'] '+page.title;links.append(a);});log.append(links);log.scrollTop=log.scrollHeight;
+  }
+  history=[...history,{role:'user',content:query},{role:'assistant',content:answer}].slice(-4);
+  statusLine.textContent=sources?(sources.length?'Live Wikipedia results':'No verified result'):builtIn?'Answered on device · built-in quick reply':'SYSTEM is ready.';
+ }catch{response.textContent='SYSTEM · Your message arrived, but I couldn’t start the AI. If you’re in the ChatGPT preview, download the HTML and open it in Chrome or Edge with internet access. Then press Send again.';statusLine.textContent='Model unavailable. Suggested questions and simple arithmetic still work.';if(!field.value)field.value=query;}
+ finally{busy=false;sendButton.disabled=false;field.focus();}
+}
+sendButton.onclick=()=>send(field.value);
+field.onkeydown=e=>{if(e.key==='Enter'&&!e.isComposing){e.preventDefault();send(field.value);}};
+byId('chips').onclick=e=>{if(e.target.tagName==='BUTTON')send(e.target.textContent);};
+refreshVoices();toggleVoice();synth?.addEventListener('voiceschanged',refreshVoices);
+
+const canvas=document.querySelector('canvas'), ctx=canvas.getContext('2d');
+function drawCore(){
+ const w=canvas.clientWidth,h=canvas.clientHeight,dpr=Math.min(devicePixelRatio,2);
+ canvas.width=w*dpr; canvas.height=h*dpr; ctx.scale(dpr,dpr);
+ const radius=Math.min(w*.39,h*.38),cx=w*.52,cy=h*.5;
+ const glow=ctx.createRadialGradient(cx,cy,0,cx,cy,radius*1.55);
+ glow.addColorStop(0,'#12423d');glow.addColorStop(.6,'#102b2a');glow.addColorStop(1,'#090c0e');ctx.fillStyle=glow;ctx.fillRect(0,0,w,h);
+ for(let row=1;row<123;row++){
+  const lat=Math.PI*row/123,sl=Math.sin(lat),cl=Math.cos(lat),count=Math.round(285*sl);
+  for(let j=0;j<count;j++){
+   const lon=2*Math.PI*j/count,depth=sl*Math.cos(lon); if(depth<-.12)continue;
+   const wave=Math.sin(5*lon+3*lat+2*Math.sin(3*lat))*Math.sin(lat)**2;
+   const r=radius*(1+.068*wave+.025*Math.cos(9*lat-4*lon)),x=r*sl*Math.sin(lon),y=r*cl;
+   const light=(.46+.50*Math.sin(10*lat+2.5*Math.sin(lon*3)+lon))*(.6+.4*depth);
+   ctx.fillStyle='rgba(144,255,216,'+Math.max(.07,light)+')';
+   ctx.fillRect(cx+x*.93+y*.35,cy+y*.93-x*.35,Math.max(1,radius*.006),Math.max(1,radius*.006));
+  }
+ }
+}
+
+if(ctx && window.ResizeObserver)new ResizeObserver(drawCore).observe(canvas);</script></body></html>
