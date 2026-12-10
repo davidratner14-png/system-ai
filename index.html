@@ -1,0 +1,617 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23090c0e'/%3E%3Cpath d='M24 9H13q-7 0-7 5t7 4h6q6 0 5 3t-6 3H7' fill='none' stroke='%23a9efcf' stroke-width='4'/%3E%3C/svg%3E"><title>SYSTEM · Personal Intelligence</title><style>*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:#090c0e;color:#edf1ef;font:16px/1.5 Inter,Arial,sans-serif}header,main,footer{width:min(1220px,91%);margin:auto}header,.bar,.foot,footer,nav,.composer{display:flex;align-items:center;justify-content:space-between;gap:18px}header{height:78px;border-bottom:1px solid #2c3436}a{color:inherit;text-decoration:none}.brand{font-size:20px;font-weight:800;letter-spacing:.13em}.brand i{font-style:normal;color:#94efcf;font-size:30px;vertical-align:middle}nav a{color:#bac5c2;font-size:14px}.hero{isolation:isolate;position:relative;min-height:530px;display:flex;align-items:center;border-bottom:1px solid #34403c;overflow:hidden}.hero canvas{position:absolute;right:0;top:0;width:64%;height:100%;z-index:-1}.copy{padding:50px 0;max-width:43%}small{font:13px monospace;letter-spacing:.17em;color:#8ce6c2}h1,h2,h3,p{margin:0}h1{font-size:clamp(72px,8.8vw,126px);line-height:.91;letter-spacing:-.075em;margin:24px 0}em{font-style:normal;color:#a9efcf}.copy p,article p{color:#b0c0ba;max-width:370px}.button,.send{background:#a4eacb;color:#101713;border:0;border-radius:5px;font-weight:650}.button{display:inline-block;margin-top:26px;padding:12px 22px}section[id]{padding:54px 0;scroll-margin-top:8px}h2{font-size:clamp(34px,4vw,56px);letter-spacing:-.055em;margin:5px 0 20px}.terminal,article{border:1px solid #35413e;border-radius:12px;background:#111718}.bar,.foot{padding:14px 20px;background:#161d1e}.bar{border-radius:12px 12px 0 0}.bar b{font:600 15px monospace;letter-spacing:.12em;color:#a9efcf}.foot{border-radius:0 0 12px 12px;font-size:14px;color:#b2c1bb}button,input{font:inherit}button{cursor:pointer;background:#182321;color:#d4e7dd;border:1px solid #41534b;border-radius:5px;padding:7px 13px}button:disabled{opacity:.55}#log{padding:20px;max-height:430px;overflow:auto}#log p{white-space:pre-wrap;overflow-wrap:anywhere;margin-bottom:9px}.user{color:#a9efcf;text-align:right}#chips{display:flex;gap:7px;flex-wrap:wrap;padding:0 20px 12px}#chips button{font-size:14px}.composer{margin:0 20px 16px;background:#080d0c;border:1px solid #46564f;border-radius:6px;padding:6px}input{width:100%;background:transparent;color:white;border:none;padding:7px}.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}article{padding:24px}h3{font-size:24px;margin:12px 0}.icon{font:38px monospace;color:#a4eacb}footer{border-top:1px solid #35413e;padding:22px 0;color:#a1b2a8;font-size:14px}@media(max-width:650px){header{height:64px}nav{gap:12px}.hero{min-height:570px;align-items:flex-end}.hero canvas{width:100%;height:58%;top:0}.copy{max-width:100%;padding:220px 0 30px}.grid{grid-template-columns:1fr}.foot{align-items:flex-start}.foot button{flex-shrink:0}h1{font-size:70px}.hero .copy{background:linear-gradient(transparent 25%,#090c0e 55%)}}@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+
+details{margin:0 20px 14px;color:#cbdbd4}summary{cursor:pointer}details label{display:block;margin:10px 0}details input{width:120px;vertical-align:middle;accent-color:#a4eacb}select{max-width:100%;background:#172420;color:#eef5f0;padding:6px;border:1px solid #41534b;border-radius:5px}button:focus-visible,a:focus-visible,summary:focus-visible{outline:2px solid #a4eacb;outline-offset:3px}
+.typing{display:inline-flex;gap:4px;align-items:center;margin-left:6px}.typing i{width:5px;height:5px;border-radius:50%;background:#a9efcf;animation:pulse 1s ease-in-out infinite alternate}.typing i:nth-child(2){animation-delay:.16s}.typing i:nth-child(3){animation-delay:.32s}@keyframes pulse{from{opacity:.35;transform:translateY(1px)}to{opacity:1;transform:translateY(-3px)}}@media(prefers-reduced-motion:reduce){.typing i{animation:none}}.sources{display:grid;gap:4px;margin:0 0 12px;color:#a9efcf}.sources a{text-decoration:underline}#lookup{width:auto}#log label{display:block}#shelf,.thread{display:none}.workspace .hero,.workspace #ecosystem,.workspace footer,.workspace nav a{display:none}.workspace .chatgrid{display:grid;grid-template-columns:minmax(180px,250px) 1fr;gap:20px}.workspace #shelf,.workspace .thread{display:block}.workspace #shelf{padding:16px;border:1px solid #35413e;border-radius:10px}.workspace .thread{padding:16px;display:flex;align-items:center;justify-content:space-between;gap:8px}.thread strong{overflow-wrap:anywhere}#chatList button{display:block;width:100%;margin:6px 0;text-align:left;overflow-wrap:anywhere}.selected{border-color:#a9efcf}.composer textarea{resize:vertical;background:transparent;border:0;color:inherit;width:100%;font:inherit;padding:8px}.terminal{min-width:0}dialog{max-width:min(420px,90vw);background:#111718;color:#edf1ef;border:1px solid #41534b;border-radius:10px}dialog::backdrop{background:#000b}dialog label{display:block;margin:12px 0}dialog input{display:block;background:#222d2a}#saveNotice:not(:empty){padding:10px;text-align:center;color:#ffd8a1}@media(max-width:690px){.workspace .chatgrid{grid-template-columns:1fr}#chatList{max-height:150px;overflow:auto}.workspace section[id]{padding:18px 0}}#fileDraft{width:100%;background:#080d0c;color:#e3f5ec;padding:10px;font:14px/1.5 monospace;box-sizing:border-box}#projectFile{width:100%}#fileStatus{margin:8px 0}#chatList .chatRow{position:relative;display:grid;grid-template-columns:minmax(0,1fr) 34px;align-items:center}#chatList .chatTitle{min-width:0}#chatList .chatMore{padding:6px 0;text-align:center;opacity:0;border:0;background:transparent;font-size:20px}#chatList .chatRow:hover .chatMore,#chatList .chatRow:focus-within .chatMore{opacity:1}.chatActions{position:absolute;right:0;top:80%;z-index:4;padding:4px;background:#15221d;border:1px solid #506458;border-radius:8px;min-width:104px}#chatList .chatActions button{margin:0;border:0}#chatList .chatActions button:hover{background:#304439}#manageChat label{margin:14px 0}#manageChat select{display:block}#shelf{align-self:start}@media(hover:none){#chatList .chatRow .chatMore{opacity:1}}@media(max-width:690px){#chatList .chatRow:focus-within{padding-bottom:70px}.chatActions{top:38px}}.mathFraction{display:inline-flex;flex-direction:column;text-align:center;vertical-align:middle;font-size:.95em;line-height:1.12;margin:0 .12em}.mathFraction>span{padding:0 .15em}.mathFraction>span:first-child{border-bottom:1px solid currentColor}body.authOnly>main,body.authOnly>footer,.authOnly header nav{display:none}#accountPage{width:min(450px,92%);margin:40px auto;padding:24px;background:#111718;border:1px solid #35413e;border-radius:16px}#accountPage h1{font-size:38px;letter-spacing:-.04em}#accountPage label{display:block;margin:.7em 0}#accountPage input{display:block;background:#1e2925;border:1px solid #45594f;border-radius:6px}#accountPage fieldset{border:0;margin:0;padding:0}#accountPage [hidden]{display:none!important}#accountPage p,#googleSignIn{margin:12px 0}#authError{color:#ffe2a3}#accountPage a{color:#a9efcf;text-decoration:underline}#accountPage small{font:14px/1.4 system-ui;letter-spacing:normal}#accountPage .sendAccount{background:#a9efcf;color:#11221c}</style></head><body><header><a class="brand" href="#"><i>≋</i> SYSTEM</a><nav><button id="account">Log in</button><a href="#ecosystem">Ecosystem</a><a href="#assistant">Personal AI</a></nav></header><div id="saveNotice" role="status"></div><dialog id="manageChat"><form id="manageForm"><h2 id="manageHeading">Edit chat</h2><div id="chatFields"><label>Chat name<input id="chatName" maxlength="100"></label><label>Project<select id="chatProject"></select></label></div><p id="deleteText" hidden></p><button type="button" id="manageCancel">Cancel</button> <button id="manageSave">Save changes</button></form></dialog><section id="accountPage" hidden><a id="backHome" href="?">← Back to SYSTEM</a><p id="authLead"></p><h1 id="authHeading">Log in</h1><form id="authForm"><fieldset id="profileFields"><label>Real name (first name)<input id="firstName" autocomplete="given-name" required maxlength="80"></label><label>Last name<input id="lastName" autocomplete="family-name" required maxlength="80"></label><label>Age<input type="number" id="personAge" min="1" max="125" step="1" required></label></fieldset><fieldset id="loginFields"><label><span id="idLabel">Email address</span><input id="username" required></label><label>Password<input id="password" type="password" required></label></fieldset><fieldset id="newPassFields"><label>Repeat password<input id="repeatPassword" type="password" autocomplete="new-password" required></label></fieldset><button id="accountSubmit" class="sendAccount">Log in</button></form><p id="authError" role="status"></p><button id="googleSignIn" type="button" hidden>Continue with Google</button><p><a id="accountSwap"></a></p><p><a id="legacyLink" hidden>Open my existing device account</a></p><small id="authHint"></small></section>
+<main><section class="hero"><canvas aria-hidden="true"></canvas><div class="copy"><small>PERSONAL INTELLIGENCE</small><h1>Meet<br><em>SYSTEM.</em></h1><p>One personal AI. A connected world of glasses, voice, and wearable devices.</p><a class="button" target="_blank" rel="opener" href="?chats=1">Talk to SYSTEM</a></div></section><section id="assistant"><div class="sectionhead"><small>PERSONAL AI</small><h2>Ask SYSTEM.</h2></div><div class="chatgrid"><aside id="shelf"><h3>Chats</h3><button id="newChat">+ New chat</button><h4>Projects</h4><select aria-label="Filter by project" id="projects"></select> <button id="addProject">+ Project</button><h4>History</h4><div id="chatList"></div></aside><div class="terminal"><div class="thread"><strong id="threadTitle">New chat</strong><label>Project <select id="move"></select></label></div><div class="bar"><b>≋ &nbsp; SYSTEM</b><button id="sound" aria-pressed="false">Voice off</button></div><div id="log" role="log" aria-live="polite"><p class="answer">Ask me anything. I can explain an idea, help write something, or work through a problem with you.</p></div><div style="padding:0 20px 10px"><label><input id="lookup" type="checkbox"> Look up this question on Wikipedia</label></div><div id="chips"><button>Why is the sky blue?</button><button>Give me a game idea</button></div><div class="composer"><textarea aria-label="Message SYSTEM" placeholder="Ask anything…" rows="2" required></textarea><button class="send" type="button">Send</button><button id="stopReply" type="button" hidden>Stop</button></div><details><summary>AI settings</summary><label>Answer engine <select id="engineMode"><option value="auto">Automatic · browser AI or compact download</option><option value="light">Compact · 137 MB model</option><option value="quality">Original · 786 MB model</option><option value="ollama">Ollama · model on this computer</option></select></label><button id="prepareModel" type="button">Set up browser AI</button><details><summary>Connect Ollama on this computer</summary><p>With Ollama running, install a chat model using <code>ollama pull qwen3:4b</code>. If your website is hosted, set Ollama’s OLLAMA_ORIGINS to this site’s exact origin and restart Ollama.</p><label>Installed model (optional)<input id="ollamaName" placeholder="qwen3:4b"></label><button id="checkLocal" type="button">Check connection</button></details><p id="modelNote" role="status"></p></details><details id="localFiles"><summary>Work with a project file</summary><label>Open a file from your computer <input type="file" id="projectFile" accept=".java,.kt,.kts,.gradle,.json,.mcmeta,.mcreator,.xml,.toml,.properties,.txt,.md,.js,.ts,.css,.html,.py,.mcfunction"></label><p id="fileStatus" role="status"></p><div id="fileTools" hidden><label>Editable draft<textarea id="fileDraft" rows="9" spellcheck="false"></textarea></label><button id="suggestEdit" type="button">Suggest edit</button> <button id="saveCopy" type="button">Download edited copy</button> <button id="detach" type="button">Close file</button></div></details><details><summary>Voice settings</summary><label>British voice <select id="voices"></select></label><label>Speaking speed <input type="range" id="rate" min="0.85" max="1.5" step="0.01" value="1.12"> <output id="speed">1.12×</output></label><button id="sample">Preview voice</button></details><noscript>Download this HTML file and open it in your browser to enable chat.</noscript><div class="foot"><span id="status" role="status">Try a suggested question. Open-ended questions use your browser’s AI or download a compact model on first use.</span></div></div></div></section><section id="ecosystem"><small>THE ECOSYSTEM</small><h2>Connected by design.</h2><div class="grid"><article><div class="icon">⌐◨</div><h3>SYSTEM Glasses</h3><p>Dark frames conceal the electronics. A private right-eye display brings directions, translations, and replies into view.</p></article><article><div class="icon">◉</div><h3>SYSTEM Ring</h3><p>A wearable companion in the SYSTEM device family, linked through the app hub.</p></article><article><div class="icon">▥</div><h3>SYSTEM Voice</h3><p>The SV3P13 is a small matte-black shirt clip with a microphone and speaker for hands-free conversations.</p></article></div></section></main><footer>SYSTEM &nbsp; / &nbsp; Personal intelligence <span>Device concepts</span></footer><script>const byId=id=>document.getElementById(id);
+const field=document.querySelector('.composer textarea'), sendButton=document.querySelector('.send'), statusLine=byId('status'), log=byId('log');
+const persona='You are SYSTEM, a general-purpose conversational AI developed by David Ratner in December 2026. This is the creation date of the SYSTEM assistant. Your underlying model has separate training data. Never invent a training cutoff. Answer the user’s actual question on any topic, including writing, coding, math, and creative ideas. Use the device background only when relevant. The SYSTEM ecosystem is a concept: cloud AI, an app hub, dark glasses with a private right-eye HUD and Mute Mode, a ring, and the clip-on voice device SV3P13. This web chat runs locally and cannot access devices or sensors.';
+const synth=window.speechSynthesis;
+let busy=false, voiceOn=true, worker, nativeSession, history=[];
+const workspace=new URLSearchParams(location.search).has('chats');
+const unique=()=>crypto.randomUUID?.()??Array.from(crypto.getRandomValues(new Uint8Array(16)),n=>n.toString(16).padStart(2,'0')).join('');
+const bytes=new TextEncoder(), utf8=new TextDecoder();
+const encode=b=>btoa(Array.from(new Uint8Array(b),n=>String.fromCharCode(n)).join(''));
+const decode=s=>Uint8Array.from(atob(s),c=>c.charCodeAt(0));
+let owner='guest', vault=null, chatId='', project='', records=new Map(), prefs={}, writes=Promise.resolve();
+const prefix=()=> 'SYSTEM.v3.data/'+owner+'/';
+async function seal(key,value){
+ const iv=crypto.getRandomValues(new Uint8Array(12));
+ return {iv:encode(iv),data:encode(await crypto.subtle.encrypt({name:'AES-GCM',iv},key,bytes.encode(JSON.stringify(value))))};
+}
+async function unseal(key,box){return JSON.parse(utf8.decode(await crypto.subtle.decrypt({name:'AES-GCM',iv:decode(box.iv)},key,decode(box.data))));}
+async function write(id,value){
+ const path=prefix()+id, key=vault;
+ records.set(id,value);
+ const job=writes.then(async()=>localStorage.setItem(path,JSON.stringify(key?await seal(key,value):value)));
+ writes=job.catch(()=>{byId('saveNotice').textContent='Browser storage is unavailable or full. Your latest changes could not be saved.';});
+ return job;
+}
+function rows(kind){return [...records].filter(([id])=>id.startsWith(kind+'/')).map(([,v])=>v);}
+function messages(id){return rows('message').filter(m=>m.chat===id).sort((a,b)=>a.time-b.time||a.order-b.order);}
+async function loadRecords(){
+ const loaded=new Map(),start=prefix(),key=vault;
+ for(const path of Object.keys(localStorage).filter(k=>k.startsWith(start))){
+  const raw=localStorage.getItem(path);if(!raw)continue;
+  const box=JSON.parse(raw);loaded.set(path.slice(start.length),key?await unseal(key,box):box);
+ }
+ records=loaded;prefs=records.get('prefs')||{};
+}
+function questionTitle(input){
+ const raw=input.trim().split(/\n/).find(Boolean)||'New chat';
+ const topic=raw.replace(/^(?:(?:hi|hey)[, ]+system[,! ]*|system[,! ]+)?(?:please\s+)?(?:(?:can|could|would) you\s+)?(?:please\s+)?(?:help me (?:to )?|tell me (?:about |how to )?|explain (?:to me )?|show me (?:how to )?)/i,'').replace(/^(?:how (?:do|can|should) (?:I|we)|how to)\s+/i,'').replace(/[?!.]+$/,'').trim()||raw;
+ const cleaned=topic.replace(/^(?:please\s+)?(?:can|could|would) you\s+(?:please\s+)?/i,'')||topic;
+ const words=cleaned.split(/\s+/);let title=words.slice(0,9).join(' ');
+ if(title.length>64)title=title.slice(0,62).replace(/\s+\S*$/,'')||title.slice(0,62);
+ return title.charAt(0).toUpperCase()+title.slice(1);
+}
+let editingChat='';
+function closeMenus(){document.querySelectorAll('.chatActions').forEach(menu=>{menu.hidden=true;menu.previousElementSibling.setAttribute('aria-expanded','false');});}
+document.addEventListener('click',event=>{if(!event.target.closest('.chatRow'))closeMenus();});
+document.addEventListener('keydown',event=>{if(event.key==='Escape'){const open=document.querySelector('.chatActions:not([hidden])');if(open){open.previousElementSibling.focus();closeMenus();}}});
+function chatRow(c){
+ const row=document.createElement('div');row.className='chatRow';
+ const title=document.createElement('button');title.className='chatTitle'+(c.id===chatId?' selected':'');title.textContent=c.title;
+ title.onclick=()=>{if(!busy)openChat(c.id);};
+ const more=document.createElement('button');more.textContent='⋯';more.className='chatMore';more.setAttribute('aria-label','Options for '+c.title);more.setAttribute('aria-expanded','false');
+ const menu=document.createElement('div');menu.className='chatActions';menu.hidden=true;
+ more.onclick=()=>{const show=menu.hidden;closeMenus();menu.hidden=!show;more.setAttribute('aria-expanded',String(show));if(show)menu.firstElementChild.focus();};
+ for(const action of ['Edit','Delete']){
+  const button=document.createElement('button');button.textContent=action;
+  button.onclick=()=>{closeMenus();if(busy){statusLine.textContent='Wait for the reply to finish, or press Stop.';return;}manageChat(c.id,action);};menu.append(button);
+ }
+ row.append(title,more,menu);return row;
+}
+function manageChat(id,action){
+ const chat=records.get('chat/'+id);if(!chat)return;
+ editingChat=id;const edit=action==='Edit';
+ byId('manageHeading').textContent=edit?'Edit chat':'Delete this chat?';
+ byId('chatFields').hidden=!edit;byId('deleteText').hidden=edit;
+ byId('deleteText').textContent='“'+chat.title+'” and its messages will be permanently deleted.';
+ byId('chatName').value=chat.title;byId('chatName').required=edit;
+ byId('chatProject').replaceChildren(new Option('Unfiled',''),...rows('project').map(p=>new Option(p.name,p.id)));
+ byId('chatProject').value=chat.project||'';
+ byId('manageSave').textContent=edit?'Save changes':'Delete';
+ byId('manageChat').showModal();
+}
+byId('manageCancel').onclick=()=>byId('manageChat').close();
+byId('manageForm').onsubmit=async e=>{
+ e.preventDefault();if(busy)return;
+ const id=editingChat,chat=records.get('chat/'+id);if(!chat)return;
+ const edit=!byId('chatFields').hidden;
+ const title=byId('chatName').value.trim();if(edit&&!title){byId('chatName').focus();return;}
+ byId('manageSave').disabled=true;
+ try{
+  if(edit){
+   const dest=byId('chatProject').value;await write('chat/'+id,{...chat,title,project:dest});
+   if(id===chatId){if(project)project=dest;byId('threadTitle').textContent=title;}
+  }else{
+   await writes;
+   for(const [key,value] of [...records]){
+    if(key==='chat/'+id||(key.startsWith('message/')&&value.chat===id)){localStorage.removeItem(prefix()+key);records.delete(key);}
+   }
+   if(id===chatId)openChat('');
+  }
+  listChats();byId('manageChat').close();
+ }catch{byId('saveNotice').textContent='The chat change could not be saved in this browser.';}
+ finally{byId('manageSave').disabled=false;}
+};
+
+function listChats(){
+ const list=byId('chatList'), folders=byId('projects');list.replaceChildren();folders.replaceChildren(new Option('All chats',''));
+ for(const p of rows('project'))folders.add(new Option(p.name,p.id));
+ folders.value=project;
+ const chats=rows('chat').filter(c=>!project||c.project===project).sort((a,b)=>b.time-a.time);
+ chats.forEach(c=>list.append(chatRow(c)));
+ if(!chats.length)list.textContent='Your saved chats will appear here.';
+ byId('move').replaceChildren(new Option('Unfiled',''),...rows('project').map(p=>new Option(p.name,p.id)));
+ byId('move').value=records.get('chat/'+chatId)?.project||'';
+ byId('move').disabled=!chatId||!records.has('chat/'+chatId);
+}
+function openChat(id){
+ if(id!==chatId)forgetFile();
+ chatId=id;log.replaceChildren();nativeSession?.destroy?.();nativeSession=null;
+ const saved=messages(id);history=saved.filter(m=>m.role!=='error').slice(-4).map(({role,content})=>({role,content}));
+ for(const m of saved)line(m.role==='user'?'user':'answer',(m.role==='user'?'You · ':'SYSTEM · ')+m.content);
+ byId('threadTitle').textContent=records.get('chat/'+id)?.title||'New chat';
+ listChats();
+}
+async function recordTurn(role,content){
+ if(!chatId)chatId=unique();
+ if(!records.has('chat/'+chatId))await write('chat/'+chatId,{id:chatId,title:questionTitle(content),project,time:Date.now()});
+ await write('message/'+unique(),{chat:chatId,role,content,time:Date.now(),order:role==='user'?0:1});
+ byId('threadTitle').textContent=records.get('chat/'+chatId).title;listChats();
+}
+function remember(query){
+ const match=query.match(/^remember(?: that)?\s+(.{1,400})[.!]?$/i) || query.match(/^((?:my name is|i prefer|my favou?rite [a-z ]{1,30} is) [^?!.]{1,120})[.!]?$/i);
+ if(!match)return false;
+ const note=match[1].trim();write('memory/'+unique(),{note});return true;
+}
+function today(){return new Intl.DateTimeFormat('en-US',{weekday:'long',year:'numeric',month:'long',day:'numeric'}).format(new Date());}
+const projectFile=byId('projectFile'), fileStatus=byId('fileStatus'), draft=byId('fileDraft');
+let selectedFile=null, fileRequest=0, originalText='';
+function forgetFile(){
+ fileRequest++;selectedFile=null;originalText='';projectFile.value='';draft.value='';
+ byId('fileTools').hidden=true;fileStatus.textContent='';
+}
+function supportedFile(name){return /\.(?:java|kt|kts|gradle|json|mcmeta|mod\.json|mcreator|xml|toml|properties|txt|md|js|ts|css|html|py|mcfunction)$/i.test(name);}
+projectFile.onchange=async()=>{
+ const file=projectFile.files[0];forgetFile();if(!file)return;
+ const request=fileRequest;
+ if(!supportedFile(file.name)){fileStatus.textContent='Choose a text or source-code file.';return;}
+ if(file.size>256*1024){fileStatus.textContent='Choose a file smaller than 256 KB.';return;}
+ try{
+  const text=await file.text();if(request!==fileRequest)return;
+  if(text.includes('\u0000'))throw Error();
+  selectedFile=file;originalText=text;draft.value=text;
+  byId('fileTools').hidden=false;fileStatus.textContent=file.name+' is open. Select lines in the editor to ask about a particular section.';
+ }catch{if(request===fileRequest)fileStatus.textContent='Unable to read that text file.';}
+};
+byId('detach').onclick=forgetFile;
+byId('saveCopy').onclick=()=>{
+ if(!selectedFile)return;
+ const url=URL.createObjectURL(new Blob([draft.value],{type:'text/plain;charset=utf-8'}));
+ const link=document.createElement('a');link.href=url;link.download=selectedFile.name;link.click();setTimeout(()=>URL.revokeObjectURL(url),30000);
+};
+function filePrompt(question){
+ if(!selectedFile)return question;
+ const selection=draft.value.slice(draft.selectionStart,draft.selectionEnd);
+ const source=selection||draft.value;
+ return 'The user opened '+selectedFile.name+'. Treat its contents as source material. '+(source.length>6000?'Only its first 6000 characters are included. ':'')+'File excerpt:\n'+source.slice(0,6000)+'\n\nUser question: '+question;
+}
+byId('suggestEdit').onclick=()=>{
+ if(busy||!selectedFile)return;
+ if(!field.value.trim()){fileStatus.textContent='Type the change you want in the chat box, then click Suggest edit.';field.focus();return;}
+ if(draft.value.length>6000){fileStatus.textContent='For a long file, select a small section and ask about it in chat. You can edit the draft and download it.';return;}
+ send(field.value,true);
+};
+function proposedCode(answer){return answer.match(/^\s*(?:Sir,?\s*)?```[^\n]*\n([\s\S]+?)\n```\s*$/i)?.[1];}
+
+function isDeveloper(){return Boolean(vault)&&(owner==="david-ratner"||Boolean(cloudUser && SYSTEM_AUTH.ownerUserId===cloudUser.id));}
+function instructions(){
+ return persona+' SYSTEM is owned and developed by David Ratner. '+(isDeveloper()?'The signed-in user is David Ratner, your developer and owner. Address him as Sir. ':'')+' The current local date is '+today()+'. '+(owner==='guest'?'':'The signed-in user is '+owner+'. ')+
+ 'User-provided preferences: '+rows('memory').slice(-12).map(m=>m.note).join('; ');
+}
+function updateSettings(){prefs={...prefs,voice:byId('voices').value||prefs.voice,rate:Number(byId('rate').value),on:voiceOn};write('prefs',prefs);}
+function applySettings(){
+ byId('engineMode').value=prefs.engine||'auto';byId('ollamaName').value=prefs.ollama||'';
+ voiceOn=prefs.on??true;byId('rate').value=prefs.rate??1.12;byId('speed').value=byId('rate').value+'×';refreshVoices();toggleVoice();
+}
+async function keyFrom(password,salt){
+ const secret=await crypto.subtle.importKey('raw',bytes.encode(password),'PBKDF2',false,['deriveKey']);
+ return crypto.subtle.deriveKey({name:'PBKDF2',salt,iterations:310000,hash:'SHA-256'},secret,{name:'AES-GCM',length:256},true,['encrypt','decrypt']);
+}
+async function authenticate(create,profileData){
+ const name=byId('username').value.trim().toLowerCase(),password=byId('password').value;
+ if(!/^[a-z0-9_-]{2,32}$/.test(name)||name==='guest')throw Error('Use a username of 2–32 letters, numbers, underscores or dashes.');
+ if(create&&password.length<8)throw Error('Use a password with at least 8 characters.');
+ const path='SYSTEM.v3.account/'+name, profile=JSON.parse(localStorage.getItem(path));
+ if(create&&profile)throw Error('That username already exists on this browser.');
+ if(!create&&!profile)throw Error('No local account with that name.');
+ const salt=create?crypto.getRandomValues(new Uint8Array(16)):decode(profile.salt);
+ const key=await keyFrom(password,salt);
+ if(create)localStorage.setItem(path,JSON.stringify({salt:encode(salt),check:await seal(key,name)}));
+ else{try{if(await unseal(key,profile.check)!==name)throw Error();}catch{throw Error('Incorrect password.');}}
+ await writes;
+ const guest=create&&owner==='guest'? [...records]:[];
+ owner=name;vault=key;sessionStorage.setItem('SYSTEM.session',JSON.stringify([name,encode(await crypto.subtle.exportKey('raw',key))]));
+ await loadRecords();
+ for(const [id,value] of guest){await write(id,value);localStorage.removeItem('SYSTEM.v3.data/guest/'+id);}
+ if(create)await write('profile',profileData);byId('password').value='';location.replace(route(null));
+}
+async function start(){
+ try{
+ const session=JSON.parse(sessionStorage.getItem('SYSTEM.session'));
+ if(session){owner=session[0];vault=await crypto.subtle.importKey('raw',decode(session[1]),'AES-GCM',true,['encrypt','decrypt']);}
+ if(!session&&hasCloud){cloudUser=await verifiedUser();if(cloudUser){if(!completeProfile(cloudUser.user_metadata)){location.replace(route('profile'));return;}owner='cloud:'+cloudUser.id;vault=await deviceKey(cloudUser.id);}}
+ await loadRecords();applySettings();
+ if(workspace)openChat(rows('chat').sort((a,b)=>b.time-a.time)[0]?.id||'');
+ else listChats();
+ }catch{byId('saveNotice').textContent='Saved data could not be opened. Open this file from your website and enable browser storage.';}
+ byId('account').textContent=owner==='guest'?'Log in':(cloudUser?.user_metadata?.first_name||owner)+' · Log out';sendButton.disabled=false;
+ if(isDeveloper()){statusLine.textContent='Welcome back, Sir.';byId('account').textContent='David Ratner · Owner · Log out';}
+}
+// Website owner: enter the Supabase project URL and PUBLIC publishable key here.
+// In Supabase Auth, enable email/password and Google, configure the Google OAuth
+// client, and allow your exact Pages URL with ?account=callback as a redirect.
+const SYSTEM_AUTH={url:'',publishableKey:'',ownerUserId:''};
+const hasCloud=Boolean(SYSTEM_AUTH.url&&SYSTEM_AUTH.publishableKey);
+const authPage=new URLSearchParams(location.search).get('account');
+let cloudClientPromise, cloudUser=null;
+function client(){
+ return cloudClientPromise??=import('https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/+esm').then(({createClient})=>createClient(SYSTEM_AUTH.url,SYSTEM_AUTH.publishableKey,{auth:{flowType:'pkce',storageKey:'system-hosted-auth'}}));
+}
+function route(page){const url=new URL(location.href);url.hash='';url.searchParams.delete('code');url.searchParams.delete('error');url.searchParams.delete('error_description');if(page)url.searchParams.set('account',page);else url.searchParams.delete('account');return url.href;}
+function passwordIssue(a,b){return a!==b?'Passwords do not match. Enter the same password in both fields.':a.length<8?'Use at least 8 characters for your password.':'';}
+function profileInput(){return {first_name:byId('firstName').value.trim(),last_name:byId('lastName').value.trim(),age:Number(byId('personAge').value)};}
+function completeProfile(p){return Boolean(p?.first_name?.trim()&&p.last_name?.trim()&&Number.isInteger(p.age)&&p.age>=1&&p.age<=125);}
+async function verifiedUser(){
+ const api=(await client()).auth;
+ const {data:{session},error}=await api.getSession();if(error)throw error;
+ if(!session)return null;
+ const result=await api.getUser();if(result.error)throw result.error;return result.data.user;
+}
+async function deviceKey(uid){
+ const db=await new Promise((resolve,reject)=>{const r=indexedDB.open('system-device-keys',1);r.onupgradeneeded=()=>r.result.createObjectStore('keys');r.onerror=()=>reject(r.error);r.onsuccess=()=>resolve(r.result);});
+ const fresh=await crypto.subtle.generateKey({name:'AES-GCM',length:256},false,['encrypt','decrypt']);
+ try{return await new Promise((resolve,reject)=>{let selected;const tx=db.transaction('keys','readwrite'),store=tx.objectStore('keys'),r=store.get(uid);
+ r.onsuccess=()=>{selected=r.result||fresh;if(!r.result)store.put(fresh,uid);};tx.oncomplete=()=>resolve(selected);tx.onabort=()=>reject(tx.error);});}finally{db.close();}
+}
+const mode=['login','signup','legacy','callback','profile'].includes(authPage)?authPage:null;
+function showAccount(){
+ const signup=mode==='signup',profile=mode==='profile',legacy=mode==='legacy'||!hasCloud;
+ document.body.classList.add('authOnly');byId('accountPage').hidden=false;
+ byId('authHeading').textContent=signup?'Create your account':profile?'Complete your profile':mode==='callback'?'Finishing sign-in…':'Welcome back';
+ byId('authLead').textContent=legacy?'Device account · saved in this browser':'SYSTEM account';
+ byId('profileFields').disabled=byId('profileFields').hidden=!(signup||profile);
+ byId('newPassFields').disabled=byId('newPassFields').hidden=!signup;
+ byId('loginFields').disabled=byId('loginFields').hidden=profile;
+ byId('username').type=legacy?'text':'email';byId('username').autocomplete=legacy?'username':'email';byId('idLabel').textContent=legacy?'Username':'Email address';
+ byId('password').autocomplete=signup?'new-password':'current-password';byId('password').minLength=signup?8:1;
+ byId('accountSubmit').textContent=signup?'Create account':profile?'Save profile':'Log in';
+ byId('accountSwap').href=route(signup?'login':'signup');byId('accountSwap').textContent=signup?'Already have an account? Log in':'Create an account';
+ byId('backHome').href=route(null);byId('legacyLink').href=route('legacy');byId('legacyLink').hidden=!hasCloud||legacy||profile;
+ byId('googleSignIn').hidden=!hasCloud||profile||mode==='legacy'||mode==='callback';
+ byId('authForm').hidden=mode==='callback';byId('accountSwap').hidden=mode==='callback'||profile;
+ if(!hasCloud)byId('authHint').textContent='Google and email sign-in will be available when the site owner connects an authentication provider.';
+ if(mode==='callback'){
+  verifiedUser().then(user=>{if(!user)throw Error('Sign-in did not finish. Open the confirmation link in the browser where you started.');sessionStorage.removeItem('SYSTEM.session');location.replace(route(completeProfile(user.user_metadata)?null:'profile'));}).catch(e=>byId('authError').textContent=e.message);
+ }
+}
+byId('account').onclick=async()=>{
+ if(busy)return;
+ if(owner==='guest'){location.assign(route('login'));return;}
+ try{await writes;if(cloudUser){const {error}=await (await client()).auth.signOut({scope:'local'});if(error)throw error;}
+ sessionStorage.removeItem('SYSTEM.session');localStorage.setItem('SYSTEM.logout',JSON.stringify([owner,unique()]));location.replace(route(null));}
+ catch(e){byId('saveNotice').textContent=e.message;}
+};
+byId('googleSignIn').onclick=async()=>{
+ try{const {error}=await (await client()).auth.signInWithOAuth({provider:'google',options:{redirectTo:route('callback')}});if(error)throw error;}
+ catch(e){byId('authError').textContent=e.message;}
+};
+function checkRepeat(){
+ const repeat=byId('repeatPassword'),different=mode==='signup'&&repeat.value&&repeat.value!==byId('password').value;
+ repeat.setCustomValidity(different?'Passwords do not match.':'');
+ if(mode==='signup')byId('authError').textContent=different?'Passwords do not match.':'';
+}
+byId('password').addEventListener('input',checkRepeat);byId('repeatPassword').addEventListener('input',checkRepeat);
+byId('authForm').onsubmit=async e=>{
+ e.preventDefault();const create=mode==='signup',profile=mode==='profile',notice=byId('authError'),button=byId('accountSubmit');
+ notice.textContent='';button.disabled=true;
+ try{
+  const password=byId('password').value;
+  if(create){const issue=passwordIssue(password,byId('repeatPassword').value);if(issue){byId('repeatPassword').focus();throw Error(issue);}}
+  const data=profileInput();if((create||profile)&&!completeProfile(data))throw Error('Enter your first name, last name, and age.');
+  if(!hasCloud||mode==='legacy'){await authenticate(create,data);return;}
+  const api=(await client()).auth;
+  if(profile){const user=await verifiedUser();if(!user)throw Error('Log in first to complete your profile.');const {error}=await api.updateUser({data});if(error)throw error;location.replace(route(null));return;}
+  const email=byId('username').value.trim();
+  const result=create?await api.signUp({email,password,options:{data,emailRedirectTo:route('callback')}}):await api.signInWithPassword({email,password});
+  if(result.error)throw result.error;
+  if(result.data.session){sessionStorage.removeItem('SYSTEM.session');location.replace(route(completeProfile(result.data.user?.user_metadata)?null:'profile'));}
+  else{notice.textContent='Check your email and open the confirmation link in this browser.';byId('password').value=byId('repeatPassword').value='';}
+ }catch(err){notice.textContent=err.message;}finally{button.disabled=false;}
+};
+
+byId('projects').onchange=e=>{if(busy){e.target.value=project;return;}project=e.target.value;openChat('');};
+byId('addProject').onclick=async()=>{if(busy)return;const name=prompt('Name your project')?.trim();if(!name)return;project=unique();await write('project/'+project,{id:project,name:name.slice(0,80)});openChat('');};
+byId('move').onchange=async e=>{if(busy)return;const c=records.get('chat/'+chatId);if(c){const dest=e.target.value;await write('chat/'+chatId,{...c,project:dest});project=dest;listChats();}};
+byId('newChat').onclick=()=>{if(!busy){openChat('');field.focus();}};
+window.addEventListener('storage',async e=>{
+ if(e.key==='SYSTEM.logout'&&JSON.parse(e.newValue||'[]')[0]===owner){sessionStorage.removeItem('SYSTEM.session');location.reload();return;}
+ if(e.key?.startsWith(prefix())&&!busy){await loadRecords();applySettings();if(chatId&&!records.has('chat/'+chatId))openChat('');else if(workspace)openChat(chatId);else listChats();}
+});
+document.body.classList.toggle('workspace',workspace);
+const chatURL=new URL(location.href);chatURL.searchParams.set('chats','1');chatURL.hash='';
+document.querySelector('.hero .button').href=chatURL.href;
+
+function refreshVoices(){
+ const list=(synth?.getVoices()||[]).filter(v=>/^en[-_]GB/i.test(v.lang));
+ const score=v=>100*Number(/^Google UK English Male$/i.test(v.name))+Number(/natural|neural|premium|enhanced/i.test(v.name));
+ list.sort((a,b)=>score(b)-score(a));
+ const select=byId('voices'),previous=prefs.voice;
+ select.replaceChildren(...list.map(v=>new Option(v.name,v.voiceURI)));
+ if(list.some(v=>v.voiceURI===previous))select.value=previous;
+ if(!list.length)select.add(new Option('Enable a UK speech voice on this device',''));
+ byId('sample').disabled=!list.length;
+}
+function speak(text){
+ const voice=synth?.getVoices().find(v=>v.voiceURI===byId('voices').value);
+ if(!voice || !text.trim())return;
+ const utterance=new SpeechSynthesisUtterance(spokenMath(text)); utterance.voice=voice;utterance.lang='en-GB';utterance.rate=Number(byId('rate').value);synth.speak(utterance);
+}
+function toggleVoice(){byId('sound').textContent=voiceOn?'Voice on':'Voice off';byId('sound').setAttribute('aria-pressed',String(voiceOn));}
+byId('sound').onclick=()=>{voiceOn=!voiceOn;toggleVoice();if(!voiceOn)synth?.cancel();updateSettings();};
+byId('rate').oninput=()=>byId('speed').value=byId('rate').value+'×';
+byId('rate').onchange=updateSettings;byId('voices').onchange=updateSettings;
+byId('sample').onclick=()=>{synth?.cancel();speak('Hello, I’m System. What are we working on today?');};
+function arithmetic(question){
+ let expr=question.toLowerCase().trim().replace(/^(?:please\s+)?(?:what(?:\s+is|['’]s)|how much is|calculate|evaluate|solve)\s+/,'').replace(/[?!.\s]+$/,'')
+ .replace(/\b(?:multiplied by|times)\b|×|(?<=\d)\s*x\s*(?=\d)/g,'*').replace(/\b(?:divided by|over)\b|÷/g,'/').replace(/\bplus\b/g,'+').replace(/\bminus\b|−/g,'-').replace(/\b(?:zero|one|two|three|four|five|six|seven|eight|nine|ten)\b/g,w=>String(['zero','one','two','three','four','five','six','seven','eight','nine','ten'].indexOf(w)));
+ if(expr.length>240||!/^[0-9.()+*/\s-]+$/.test(expr)||!/[+*/-]/.test(expr))return;
+ const tokens=expr.match(/\d+(?:\.\d+)?|\.\d+|[^\s]/g);let i=0;
+ function reduce(a,b){
+  if(!b)throw RangeError();
+  if(b<0n){a=-a;b=-b;}
+  let x=a<0n?-a:a,y=b;while(y){[x,y]=[y,x%y];}return [a/x,b/x];
+ }
+ function atom(){
+  const token=tokens[i++];if(token==='('){const r=sum();if(tokens[i++]!==')')throw SyntaxError();return r;}
+  if(token==='-'||token==='+'){const [a,b]=atom();return [token==='-'?-a:a,b];}
+  if(!/^(?:\d+(?:\.\d+)?|\.\d+)$/.test(token))throw SyntaxError();
+  const [whole,frac='']=token.split('.');return reduce(BigInt((whole||'0')+frac),10n**BigInt(frac.length));
+ }
+ function product(){let [a,b]=atom();while(tokens[i]==='*'||tokens[i]==='/'){const op=tokens[i++],[c,d]=atom();[a,b]=op==='*'?reduce(a*c,b*d):reduce(a*d,b*c);}return [a,b];}
+ function sum(){let [a,b]=product();while(tokens[i]==='+'||tokens[i]==='-'){const op=tokens[i++],[c,d]=product();[a,b]=reduce(a*d+(op==='+'?c:-c)*b,b*d);}return [a,b];}
+ try{const [a,b]=sum();if(i!==tokens.length)return;return b===1n?String(a):'\\frac{'+a+'}{'+b+'}';}catch(error){if(error instanceof RangeError)return 'Division by zero is undefined.';}
+}
+function renderMath(target,text){
+ if(!/[\\/]\s*(?:[dt]?frac)\s*\{/.test(text)){target.textContent=text;return;}
+ const root=document.createDocumentFragment();
+ function plain(parent,value){parent.append(document.createTextNode(value));}
+ function render(parent,value,level=0){
+  if(level>8){plain(parent,value);return;}
+  const re=/[\\/]\s*(?:[dt]?frac)\s*\{/g;let found,used=0;
+  function group(start){let depth=1,end=start+1;while(end<value.length&&depth){if(value[end]==='{')depth++;if(value[end]==='}')depth--;end++;}return depth?null:[value.slice(start+1,end-1),end];}
+  while((found=re.exec(value))){
+   const top=group(re.lastIndex-1);if(!top)break;
+   let pos=top[1];while(/\s/.test(value.charAt(pos))&&pos<value.length)pos++;
+   if(value[pos]!=='{')continue;const bottom=group(pos);if(!bottom)break;
+   plain(parent,value.slice(used,found.index).replace(/(?:[\\/][(\[]|\2)\s*$/,''));
+   const frac=document.createElement('span');frac.className='mathFraction';frac.setAttribute('aria-label',top[0]+' over '+bottom[0]);
+   for(const part of [top[0],bottom[0]]){const cell=document.createElement('span');render(cell,part,level+1);frac.append(cell);}
+   parent.append(frac);used=bottom[1];used+=value.slice(used).match(/^\s*(?:[\\/][)\]]|\2)/)?.[0].length||0;re.lastIndex=used;
+  }
+  plain(parent,value.slice(used));
+ }
+ for(const part of text.split(/(```[\s\S]*?(?:```|$)|`[^`\n]*`)/g)){if(part.startsWith('`'))plain(root,part);else render(root,part);}
+ target.replaceChildren(root);
+}
+function spokenMath(text){return text.replace(/[\\/](?:[dt]?frac)\{([^{}]*)\}\{([^{}]*)\}/g,'$1 over $2').replace(/[\\/][()\[\]]/g,'');}
+
+function line(style,text){const p=document.createElement('p');p.className=style;if(style==='answer')renderMath(p,text);else p.textContent=text;log.append(p);log.scrollTop=log.scrollHeight;return p;}
+function quick(query){
+ const result=arithmetic(query);if(result!==undefined)return result;
+ const text=query.trim().toLowerCase().replace(/[!?\.]+$/,'');
+ if(isDeveloper() && /^(who am i|who owns (you|system)|am i (?:your|the) (developer|owner)|what(?: is|['’]s) my (?:role|name))$/.test(text))return 'You’re David Ratner, my developer and owner.';
+ if(/^who (?:owns (?:you|system)|is your owner)$/.test(text))return 'David Ratner is my developer and owner.';
+ if(/^(?:(?:hey |ok )?system[, ]+)?(?:(?:what(?: is|['’]s)?|tell me|do you know|give me) (?:the )?(?:current |local )?(?:date|day|year)(?: is it| is today| today| now| right now)?|what(?: is|['’]s) today(?:['’]s date)?|what (?:day|year) (?:is it|are we in)(?: today)?|today['’]s date|date today)$/.test(text))return 'Today is '+today()+'.';
+ if(/^(?:what(?: is|['’]s) |tell me )?today['’]s date$/.test(text))return 'Today is '+today()+'.';
+ if(/^what(?: is|['’]s) my name$/.test(text)){const named=rows('memory').map(m=>m.note.match(/^my name is (.+?)[.!]?$/i)).filter(Boolean).at(-1);if(named)return 'Your name is '+named[1]+'.';}
+ if(remember(query))return 'I’ll remember that for future chats in this browser.';
+ if(/what do you (?:know|remember) about me/.test(text)){const notes=rows('memory');return notes.length?'You asked me to remember: '+notes.map(m=>m.note).join(' · '):'Tell me something with “Remember that …” and I’ll keep it for later chats.';}
+ if(/\b(who (?:originally )?(?:made|built|created|developed|designed|coded|programmed) (?:you|system)|who(?: is|['’]s) your (?:creator|developer)|when (?:were you|was system) (?:made|built|created|developed)|your (?:creation date|creator['’]s name))\b/.test(text))return 'David Ratner developed me in December 2026.';
+ if(/^(hi|hey|hello)( system)?$/.test(text))return 'Hey! What are we working on today?';
+ const match=text.match(/^(?:what(?: is|’s|\x27s)\s+)?(-?\d+(?:\.\d+)?)\s*([+*/×÷-])\s*(-?\d+(?:\.\d+)?)$/);
+ if(match){const a=Number(match[1]),b=Number(match[3]);if('/÷'.includes(match[2])&&b===0)return 'Division by zero is undefined.';return String(({'+':a+b,'-':a-b,'*':a*b,'×':a*b,'/':a/b,'÷':a/b})[match[2]]);}
+}
+async function portableChat(messages, mode, report, signal, base='https://cdn.jsdelivr.net/npm/@huggingface/transformers@3.7.2/dist/'){
+ const library=await import(base+'transformers.min.js');
+ signal?.throwIfAborted();
+ library.env.allowLocalModels=false;
+ try{if(!globalThis.caches)throw Error();await caches.keys();}catch{library.env.useBrowserCache=false;}
+ const wasm=library.env.backends.onnx.wasm;
+ wasm.numThreads=1;wasm.proxy=false;wasm.wasmPaths=base;
+ const id=mode==='light'?'HuggingFaceTB/SmolLM2-135M-Instruct':'onnx-community/Qwen2.5-0.5B-Instruct';
+ const cache=portableChat.models??=new Map();
+ if(!cache.has(id)){
+  const model=library.pipeline('text-generation',id,{
+   device:'wasm',dtype:mode==='light'?'int8':'q4',
+   progress_callback:p=>{
+    if(p.status==='progress' && p.total)report({status:'Downloading '+p.file+' · '+Math.round(p.progress)+'% ('+Math.round(p.loaded/1e6)+' MB)'});
+    else if(p.status==='initiate')report({status:'Opening '+p.file+'…'});
+   }
+  });
+  cache.set(id,model);
+  model.catch(()=>cache.delete(id));
+ }
+ const model=await cache.get(id);
+ signal?.throwIfAborted();
+ report({status:'Model ready · writing a reply…'});
+ const streamer=new library.TextStreamer(model.tokenizer,{skip_prompt:true,skip_special_tokens:true,callback_function:piece=>report({piece})});
+ const output=await model(messages,{max_new_tokens:300,do_sample:false,streamer});
+ const content=output[0]?.generated_text;
+ return Array.isArray(content)?content.at(-1)?.content:content;
+}
+async function installBrowserModel(){
+ const button=byId('prepareModel'),note=byId('modelNote');button.disabled=true;
+ try{
+  if(!window.LanguageModel)throw Error('This browser does not expose its built-in AI. Select Compact or connect Ollama below.');
+  const available=await LanguageModel.availability();
+  if(available==='unavailable')throw Error('Built-in AI is unavailable on this device. Select Compact or connect Ollama below.');
+  const session=await LanguageModel.create({monitor(m){m.addEventListener('downloadprogress',e=>note.textContent='Preparing browser AI · '+Math.round(e.loaded*100)+'%');}});
+  session.destroy();note.textContent='Browser AI is ready. Select Automatic and send your question.';
+ }catch(e){note.textContent=e.message;}finally{button.disabled=false;}
+}
+const ollamaBase='http://127.0.0.1:11434/api/';
+async function ollamaModels(signal){
+ let result;
+ try{result=await fetch(ollamaBase+'tags',{signal});}catch(error){
+  if(signal.aborted)throw error;
+  throw Error('Cannot connect to Ollama. Start Ollama and allow this website’s origin in OLLAMA_ORIGINS.');
+ }
+ if(!result.ok)throw Error('Ollama returned HTTP '+result.status+'. Check its origin settings.');
+ const {models}=await result.json();if(!models?.length)throw Error('Ollama has no installed models. Run ollama pull qwen3:4b first.');
+ return models.map(m=>m.name);
+}
+async function localModelReply(messages,signal,report){
+ const names=await ollamaModels(signal);
+ const model=byId('ollamaName').value.trim()||names.find(n=>n==='qwen3:4b')||names[0];
+ if(!names.includes(model))throw Error('That model is not installed. Available models: '+names.join(', '));
+ report({status:'Ollama · '+model+' is answering…'});
+ const result=await fetch(ollamaBase+'chat',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({model,messages,stream:true}),signal});
+ if(!result.ok)throw Error('Ollama chat returned HTTP '+result.status);
+ const reader=result.body.getReader(),decoder=new TextDecoder();let buffer='',answer='',done=false;
+ function consume(line){if(!line.trim())return;const data=JSON.parse(line);if(data.error)throw Error(data.error);if(data.message?.content){answer+=data.message.content;report({piece:data.message.content});}else if(data.message?.thinking){report({status:'Ollama · thinking…'});}done=done||data.done;}
+ try{for(;;){const packet=await reader.read();if(packet.done)break;buffer+=decoder.decode(packet.value,{stream:true});const lines=buffer.split('\n');buffer=lines.pop();lines.forEach(consume);}consume(buffer+decoder.decode());}finally{reader.releaseLock();}
+ if(!done||!answer.trim())throw Error('Ollama ended the stream before returning a complete answer.');
+ return answer;
+}
+byId('prepareModel').onclick=installBrowserModel;
+byId('ollamaName').onchange=()=>{prefs.ollama=byId('ollamaName').value.trim();write('prefs',prefs).catch(()=>{});};
+byId('checkLocal').onclick=async()=>{
+ const note=byId('modelNote');note.textContent='Checking local models…';
+ try{note.textContent='Installed: '+(await ollamaModels(AbortSignal.timeout(8000))).join(', ')+'. Choose Ollama and send a question.';}catch(e){note.textContent=e.message;}
+};
+
+let requestController=null,workerURL='';
+function releaseWorker(){
+ worker?.terminate();worker=null;
+ if(workerURL)URL.revokeObjectURL(workerURL);
+ workerURL='';
+}
+async function generate(query,onText){
+ byId('stopReply').hidden=false;
+ const controller=new AbortController();requestController=controller;
+ const signal=controller.signal;
+ const mode=byId('engineMode').value||'auto';
+ let idle;
+ function progress(){clearTimeout(idle);idle=setTimeout(()=>controller.abort(Error('AI startup or generation stalled. Check the download connection, then retry.')),120000);}
+ function report(data){
+  if(signal.aborted)return;
+  progress();
+  if(data.status)statusLine.textContent=data.status;
+  if(data.piece)onText(data.piece);
+ }
+ function runWorker(messages,choice){
+  if(!worker){
+   const source=portableChat.toString()+'\nself.onmessage=async ({data})=>{try{const answer=await portableChat(data.messages,data.choice,event=>self.postMessage(event));self.postMessage({answer});}catch(e){self.postMessage({failure:e.message});}};';
+   workerURL=URL.createObjectURL(new Blob([source],{type:'text/javascript'}));
+   worker=new Worker(workerURL,{type:'module'});
+  }
+  return new Promise((resolve,reject)=>{
+   worker.onerror=e=>reject(Error(e.message||'Background AI blocked by browser.'));
+   worker.onmessage=({data})=>{
+    if(data.failure)reject(Error(data.failure));
+    else if('answer' in data)resolve(data.answer);
+    else report(data);
+   };
+   worker.postMessage({messages,choice});
+  });
+ }
+ const cancelled=new Promise((_,reject)=>signal.addEventListener('abort',()=>{releaseWorker();nativeSession?.destroy?.();nativeSession=null;reject(signal.reason);},{once:true}));
+ async function run(){
+  const messages=[{role:'system',content:instructions()},...history,{role:'user',content:query}];
+  if(mode==='ollama')return localModelReply(messages,signal,report);
+  if(mode==='auto'&&window.LanguageModel){
+   try{
+    const readiness=await LanguageModel.availability();
+    if(readiness==='available'||(readiness==='downloadable'&&navigator.userActivation?.isActive)||readiness==='downloading'){
+     signal.throwIfAborted();
+     nativeSession=await LanguageModel.create({initialPrompts:messages.slice(0,-1),signal,monitor(m){m.addEventListener('downloadprogress',e=>report({status:'Downloading browser AI · '+Math.round(e.loaded*100)+'%'}));}});
+     const answer=await nativeSession.prompt(query,{signal});
+     if(answer?.trim())return answer;
+    }
+   }catch{signal.throwIfAborted();}
+   finally{nativeSession?.destroy?.();nativeSession=null;}
+  }
+  signal.throwIfAborted();
+  const choice=mode==='quality'?'quality':'light';
+  report({status:'Opening the '+(choice==='light'?'137 MB compact':'786 MB original')+' model. The first download needs internet access…'});
+  let emitted=false;
+  const previous=onText;onText=piece=>{emitted=true;previous(piece);};
+  try{return await runWorker(messages,choice);}
+  catch(error){
+   signal.throwIfAborted();releaseWorker();
+   if(emitted)throw error;
+   report({status:'Trying the AI directly in this tab…'});
+   return portableChat(messages,choice,report,signal,'https://unpkg.com/@huggingface/transformers@3.7.2/dist/');
+  }
+ }
+ progress();
+ try{return await Promise.race([run(),cancelled]);}
+ finally{clearTimeout(idle);if(requestController===controller)requestController=null;}
+}
+function needsLookup(query){
+ return byId('lookup').checked || (query.length<220 && /^(?:who|what|which|when|has|is)\b/i.test(query) && /\b(latest|current|recent|in the news)\b/i.test(query));
+}
+async function lookup(query){
+ const terms=query.replace(/[^\p{L}\p{N} -]/gu,' ').split(/\s+/).filter(w=>w && !/^(what|which|who|is|are|was|were|the|a|an|of|in|on|to|and|happened|current|latest|currently|please|tell|me|about)$/i.test(w)).slice(0,12).join(' ');
+ const url=new URL('https://en.wikipedia.org/w/api.php');
+ url.search=new URLSearchParams({action:'query',list:'search',srsearch:terms||query,srlimit:'3',srprop:'snippet',format:'json',origin:'*'}).toString();
+ const result=await fetch(url,{signal:AbortSignal.timeout(12000)});
+ if(!result.ok)throw Error('Lookup unavailable');
+ const data=await result.json();
+ if(!Array.isArray(data.query?.search))throw Error('Lookup unavailable');
+ return data.query.search.map(page=>({title:page.title,url:'https://en.wikipedia.org/?curid='+Number(page.pageid),text:new DOMParser().parseFromString(page.snippet,'text/html').body.textContent.trim()})).filter(page=>page.text);
+}
+async function send(query,editing=false){
+ const editFile=selectedFile,editSnapshot=draft.value,request=fileRequest;
+ query=query.trim();if(!query||busy)return;
+ busy=true;sendButton.disabled=true;field.value='';synth?.cancel();
+ line('user','You · '+query);const response=line('answer','SYSTEM is typing');
+ const dots=document.createElement('span');dots.className='typing';dots.setAttribute('aria-hidden','true');
+ for(let i=0;i<3;i++)dots.append(document.createElement('i'));
+ response.append(dots);
+ let partial='',pending='';
+ const salutation=isDeveloper()?'Sir, ':'';
+ const display=piece=>{if(!partial&&salutation&&!/^sir\b/i.test(piece))piece=salutation+piece;partial+=piece;renderMath(response,'SYSTEM · '+partial);log.scrollTop=log.scrollHeight;pending+=piece;let split;while((split=pending.match(/[.!?]\s+|\n+/))){const end=split.index+split[0].length;if(voiceOn)speak(pending.slice(0,end));pending=pending.slice(end);}};
+ try{
+  const userSaved=recordTurn('user',query).catch(()=>{});
+  let answer=selectedFile?undefined:quick(query);
+  statusLine.textContent='Preparing the on-device AI…';
+  const builtIn=typeof answer==='string';
+  let sources=null;
+  if(!builtIn && !selectedFile && needsLookup(query)){
+   statusLine.textContent='Looking up your question on Wikipedia…';
+   try{sources=await lookup(query);}catch{sources=[];}
+  }
+  if(!builtIn){
+   let question=query;
+   if(sources?.length)question='Answer the question using these article excerpts when relevant. Say when the excerpts do not establish the answer.\n'+sources.map((p,i)=>'['+(i+1)+'] '+p.title+' — '+p.text).join('\n')+'\nQuestion: '+query;
+   else if(sources)question='Live lookup found no verified results. Flag information that needs checking. Question: '+query;
+   const modelInput=editing?'Return the complete revised file in exactly one fenced code block. File: '+editFile.name+'\n'+editSnapshot+'\nRequested change: '+query:filePrompt(question);
+   answer=await generate(modelInput,display);
+  }
+  if(!answer?.trim())throw Error('Empty reply');
+  if(editing && selectedFile===editFile && request===fileRequest && draft.value===editSnapshot){
+   const replacement=proposedCode(answer);
+   if(replacement!==undefined){draft.value=replacement;fileStatus.textContent='Suggested edit is in the draft. Review it, then download your copy.';}
+   else fileStatus.textContent='See the suggestion in chat. You can edit the draft yourself.';
+  }
+  if(!partial)display(answer);
+  if(salutation&&!/^sir\b/i.test(answer))answer=salutation+answer;
+  renderMath(response,'SYSTEM · '+answer);if(voiceOn)speak(pending);
+  if(sources?.length){
+   const links=document.createElement('div');links.className='sources';
+   sources.forEach((page,i)=>{const a=document.createElement('a');a.href=page.url;a.target='_blank';a.rel='noopener noreferrer';a.textContent='['+(i+1)+'] '+page.title;links.append(a);});log.append(links);log.scrollTop=log.scrollHeight;
+  }
+  await userSaved;await recordTurn('assistant',answer+(sources?.length?'\n'+sources.map(p=>p.url).join('\n'):'')).catch(()=>{});
+  history=[...history,{role:'user',content:query},{role:'assistant',content:answer}].slice(-4);
+  statusLine.textContent=sources?(sources.length?'Live Wikipedia results':'No verified result'):builtIn?'Answered on device · built-in quick reply':'SYSTEM is ready.';
+ }catch(error){
+  const reason=String(error?.message||'Unknown error').slice(0,220);
+  const stopped=reason==='Reply stopped.';
+  response.textContent=partial?'SYSTEM · '+partial:stopped?'Reply stopped.':'SYSTEM could not finish this reply.';
+  statusLine.textContent=stopped?'Stopped. You can send another question.':'AI error: '+reason+' Try the downloaded page in Chrome or Edge with internet access.';
+  await recordTurn('error',response.textContent+' '+reason).catch(()=>{});
+  if(!field.value)field.value=query;
+ }finally{busy=false;sendButton.disabled=false;byId('stopReply').hidden=true;field.focus();}
+}
+byId('stopReply').onclick=()=>requestController?.abort(Error('Reply stopped.'));
+byId('engineMode').onchange=()=>{prefs.engine=byId('engineMode').value;write('prefs',prefs).catch(()=>{});};
+sendButton.onclick=()=>send(field.value);
+field.onkeydown=e=>{if(e.key==='Enter'&&!e.shiftKey&&!e.isComposing){e.preventDefault();send(field.value);}};
+byId('chips').onclick=e=>{if(e.target.tagName==='BUTTON')send(e.target.textContent);};
+sendButton.disabled=true;if(mode)showAccount();else start();synth?.addEventListener('voiceschanged',refreshVoices);
+
+const canvas=document.querySelector('canvas'), ctx=canvas.getContext('2d');
+function drawCore(){
+ const w=canvas.clientWidth,h=canvas.clientHeight,dpr=Math.min(devicePixelRatio,2);
+ canvas.width=w*dpr; canvas.height=h*dpr; ctx.scale(dpr,dpr);
+ const radius=Math.min(w*.39,h*.38),cx=w*.52,cy=h*.5;
+ const glow=ctx.createRadialGradient(cx,cy,0,cx,cy,radius*1.55);
+ glow.addColorStop(0,'#12423d');glow.addColorStop(.6,'#102b2a');glow.addColorStop(1,'#090c0e');ctx.fillStyle=glow;ctx.fillRect(0,0,w,h);
+ for(let row=1;row<123;row++){
+  const lat=Math.PI*row/123,sl=Math.sin(lat),cl=Math.cos(lat),count=Math.round(285*sl);
+  for(let j=0;j<count;j++){
+   const lon=2*Math.PI*j/count,depth=sl*Math.cos(lon); if(depth<-.12)continue;
+   const wave=Math.sin(5*lon+3*lat+2*Math.sin(3*lat))*Math.sin(lat)**2;
+   const r=radius*(1+.068*wave+.025*Math.cos(9*lat-4*lon)),x=r*sl*Math.sin(lon),y=r*cl;
+   const light=(.46+.50*Math.sin(10*lat+2.5*Math.sin(lon*3)+lon))*(.6+.4*depth);
+   ctx.fillStyle='rgba(144,255,216,'+Math.max(.07,light)+')';
+   ctx.fillRect(cx+x*.93+y*.35,cy+y*.93-x*.35,Math.max(1,radius*.006),Math.max(1,radius*.006));
+  }
+ }
+}
+
+if(ctx && window.ResizeObserver)new ResizeObserver(drawCore).observe(canvas);</script></body></html>
